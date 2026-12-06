@@ -3,7 +3,7 @@
 Asisten portofolio berbahasa Indonesia untuk menanyakan metode, hasil, dan kontribusi Nasta. Rekam pertanyaan atau ketik langsung, periksa transkrip, lalu kirim. Setiap jawaban berdasarkan sumber menampilkan sitasi yang bisa dibuka. Pemutar membacakan jawaban, bisa melompat ke bagian tertentu, dan memakai WAV yang sama saat dijeda atau diulang.
 
 - **Demo lengkap di Mac ini** melalui [localhost:3000](http://localhost:3000).
-- **Demo publik** di [ask-nasta-voice.vercel.app](https://ask-nasta-voice.vercel.app) memakai Groq untuk transkripsi dan pemilihan kutipan. Suara bawaan browser menjadi fallback selama Azure Speech belum dikonfigurasi.
+- **Demo publik** di [ask-nasta-voice.vercel.app](https://ask-nasta-voice.vercel.app) memakai Groq untuk transkripsi dan pemilihan kutipan. Server menghasilkan audio bahasa Indonesia yang dapat diputar melalui pemutar browser.
 
 ## Jalankan lokal
 
@@ -51,7 +51,7 @@ flowchart LR
 
 Backend memberi ambang relevansi absolut dan menyingkirkan hasil yang skornya jauh di bawah hasil teratas. Pertanyaan dan sumber dikirim sebagai JSON terpisah dari pesan sistem. Untuk pertanyaan spesifik tentang peran Nasta, Qwen memilih dari bagian kontribusi pribadi. Pertanyaan gabungan tetap mendapat pilihan metode dan hasil. Backend memvalidasi skema serta ID sitasi. Jika bukti kurang, aplikasi menjawab bahwa informasi belum tersedia. Ejaan proyek dan akronim bisa perlu dikoreksi setelah STT.
 
-`POST /api/ask` mengembalikan JSON secara default. Browser meminta `application/x-ndjson` untuk menampilkan tahap penyusunan jawaban saat backend memulai inferensi, lalu menerima hasil tervalidasi. `POST /api/stt` menerima multipart dan `POST /api/tts` mengembalikan WAV. `GET /api/sources` menampilkan daftar sumber.
+`POST /api/ask` mengembalikan JSON secara default. Browser meminta `application/x-ndjson` untuk menampilkan tahap penyusunan jawaban saat backend memulai inferensi, lalu menerima hasil tervalidasi. `POST /api/stt` menerima multipart dan `POST /api/tts` mengembalikan WAV di Docker atau MP3 di Vercel. `GET /api/sources` menampilkan daftar sumber.
 
 Nginx membatasi ukuran request. Backend memeriksa jenis, batas 10 MiB, durasi 45 detik, hasil dekode, dan keheningan. Audio sementara dihapus setelah pemrosesan. Pertanyaan, transkrip, dan rekaman aplikasi tidak disimpan ke database maupun dicatat sebagai isi log. Jawaban dan audio berada di memori tab. Timeout membatasi waktu tunggu STT dan TTS, sementara pekerjaan native yang sudah berjalan dapat selesai di thread latar belakang. Kredensial provider opsional hanya dibaca di backend.
 
@@ -97,10 +97,10 @@ Build Docker berhasil dan pemeriksaan otomatis lulus (9 backend, 2 frontend). Ca
 
 ## Deployment API di Vercel
 
-Jalankan Vercel CLI dari **root repo** untuk membangun React dan FastAPI dalam satu proyek. Entry point [`main.py`](main.py) memilih Groq untuk STT dan LLM serta Azure untuk TTS. Paket Vercel memakai FFmpeg untuk validasi audio dan indeks retrieval yang sama. Varian Docker menjalankan model lokal.
+Jalankan Vercel CLI dari **root repo** untuk membangun React dan FastAPI dalam satu proyek. Entry point [`main.py`](main.py) memilih Groq untuk STT dan LLM. Untuk TTS, server menggunakan Azure Speech jika dikonfigurasi, atau eSpeak NG dengan suara `id`. Varian Docker menjalankan model lokal. [Bahasa eSpeak NG](https://github.com/espeak-ng/espeak-ng/blob/master/docs/languages.md)
 
 1. Tambahkan `GROQ_API_KEY` ke environment Preview dan Production sebagai **Secret**. Default-nya memakai `whisper-large-v3-turbo` dan `openai/gpt-oss-20b`.
-2. Untuk audio server, tambahkan `AZURE_SPEECH_KEY` sebagai **Secret** dan `AZURE_SPEECH_REGION` sesuai lokasi resource Azure Speech. Voice default `id-ID-GadisNeural` bisa diubah lewat `AZURE_SPEECH_VOICE`. Selama resource belum tersedia, aplikasi memakai suara Indonesia dari browser jika ada. Backend Azure menghasilkan MP3. Pemutaran browser bergantung pada suara yang terpasang dan mendukung putar, jeda, serta putar ulang.
+2. Audio server siap dengan eSpeak NG, mesin sintesis berbasis aturan berlisensi GPL. Suaranya terdengar lebih mekanis. Untuk menggunakan suara neural, tambahkan `AZURE_SPEECH_KEY` sebagai **Secret** dan `AZURE_SPEECH_REGION` sesuai lokasi resource. Voice default `id-ID-GadisNeural` bisa diubah lewat `AZURE_SPEECH_VOICE`. Kedua jalur server menghasilkan MP3. [Kode dan lisensi eSpeak NG](https://github.com/espeak-ng/espeak-ng)
 3. Deploy ke Preview, cek `/health`, lalu uji rekam, transkripsi, jawaban, dan audio sebelum deploy Production. Status `stt_ready`, `llm_ready`, dan `tts_ready` di mode API menunjukkan tersedianya konfigurasi kredensial. Panggilan langsung dibutuhkan untuk memverifikasi kredensial dan kuota.
 
 ```sh
@@ -108,6 +108,6 @@ vercel deploy --project ask-nasta-voice
 vercel deploy --project ask-nasta-voice --prod
 ```
 
-API publik menerima maksimum 4 MiB untuk file audio, dengan durasi maksimum 45 detik. Vercel WAF membatasi POST `/api/` per IP. Audio yang sudah dinormalisasi dikirim ke Groq untuk transkripsi. Pertanyaan dan potongan sumber yang relevan dikirim ke Groq untuk pemilihan kutipan. Azure menerima teks jawaban jika TTS server aktif. Saat memakai fallback, suara diproses oleh mesin suara pilihan browser atau sistem operasi. [Vercel Functions limits](https://vercel.com/docs/functions/limitations) · [Groq STT](https://console.groq.com/docs/speech-to-text) · [Groq structured outputs](https://console.groq.com/docs/structured-outputs) · [Azure Speech REST](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech)
+API publik menerima maksimum 4 MiB untuk file audio, dengan durasi maksimum 45 detik. Vercel WAF membatasi POST `/api/` per IP. Audio yang sudah dinormalisasi dikirim ke Groq untuk transkripsi. Pertanyaan dan potongan sumber yang relevan dikirim ke Groq untuk pemilihan kutipan. eSpeak NG menghasilkan audio di Vercel. Azure menerima teks jawaban jika Azure Speech dikonfigurasi. Jika audio server gagal, aplikasi mencoba suara Indonesia dari browser jika tersedia. [Vercel Functions limits](https://vercel.com/docs/functions/limitations) · [Groq STT](https://console.groq.com/docs/speech-to-text) · [Groq structured outputs](https://console.groq.com/docs/structured-outputs) · [Azure Speech REST](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech)
 
 Untuk mencoba build API secara lokal, build frontend dengan `npm --prefix frontend ci && npm --prefix frontend run build`, pasang `requirements.txt` root di virtualenv Python, lalu jalankan `python -m uvicorn main:app --port 8080` dengan kredensial di environment proses. Anda juga dapat menaruh kredensial di `backend/.env` yang diabaikan Git. Instruksi Docker di atas menjalankan varian model lokal.

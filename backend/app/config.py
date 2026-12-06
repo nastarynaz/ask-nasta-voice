@@ -59,7 +59,7 @@ class Settings(BaseSettings):
     piper_model_name: str = "id_ID-news_tts-medium"
     piper_cache_dir: str = str(BASE_DIR / ".cache" / "piper")
     tts_timeout_seconds: float = 25.0
-    tts_provider: Literal["local", "azure"] = "local"
+    tts_provider: Literal["local", "azure", "auto"] = "local"
     azure_speech_key: str = ""
     azure_speech_region: str = ""
     azure_speech_voice: str = "id-ID-GadisNeural"

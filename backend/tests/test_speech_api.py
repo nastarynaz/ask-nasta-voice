@@ -2,8 +2,11 @@ import json
 
 import httpx
 import pytest
+from fastapi.testclient import TestClient
 
+from app.config import Settings
 from app.llm import GroqEvidenceProvider, SYSTEM_PROMPT
+from app.main import ServiceRegistry, create_app, get_registry
 from app.speech_api import AzureSpeechTTS, GroqSTT
 from app.stt import STTProviderError
 from app.tts import TTSSynthesisError
@@ -14,6 +17,26 @@ def mock_http(monkeypatch, respond):
     monkeypatch.setattr(httpx, "AsyncClient", lambda **kwargs: client_type(
         transport=httpx.MockTransport(respond), **kwargs
     ))
+
+
+def test_public_audio_works_without_azure_or_a_browser_voice():
+    pytest.importorskip("espeakng_loader")
+    ffmpeg = pytest.importorskip("imageio_ffmpeg")
+    settings = Settings(
+        tts_provider="auto", azure_speech_key="", azure_speech_region="",
+        ffmpeg_binary=ffmpeg.get_ffmpeg_exe(),
+    )
+    registry = ServiceRegistry(settings)
+    app = create_app()
+    app.dependency_overrides[get_registry] = lambda: registry
+    response = TestClient(app).post("/api/tts", json={"text": "Kapanin membandingkan empat opsi diskon."})
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "audio/mpeg"
+    assert response.headers["x-tts-model"] == "espeak-ng-id"
+    assert response.headers["cache-control"] == "no-store"
+    assert response.content.startswith(b"ID3")
+    assert len(response.content) > 10000
 
 
 @pytest.mark.asyncio

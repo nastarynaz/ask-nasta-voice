@@ -8,7 +8,7 @@ from imageio_ffmpeg import get_ffmpeg_exe
 
 os.environ.setdefault("STT_PROVIDER", "groq")
 os.environ.setdefault("LLM_PROVIDER", "groq")
-os.environ.setdefault("TTS_PROVIDER", "azure")
+os.environ.setdefault("TTS_PROVIDER", "auto")
 os.environ.setdefault("MAX_AUDIO_BYTES", str(4 * 1024 * 1024))
 os.environ.setdefault("FFMPEG_BINARY", get_ffmpeg_exe())
 os.environ.setdefault("LLM_TIMEOUT_SECONDS", "40")

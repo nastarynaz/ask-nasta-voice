@@ -19,6 +19,7 @@ from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
 from .config import Settings, get_settings
+from .espeak_tts import ESpeakTTS
 from .guardrails import (
     AudioValidationError,
     CitationValidationError,
@@ -63,10 +64,11 @@ class ServiceRegistry:
                 compute_type=settings.whisper_compute_type,
                 cache_dir=settings.whisper_cache_dir,
             )
-        if settings.tts_provider == "azure":
-            self.tts = AzureSpeechTTS(
+        if settings.tts_provider in {"azure", "auto"}:
+            azure = AzureSpeechTTS(
                 settings.azure_speech_key, settings.azure_speech_region, settings.azure_speech_voice
             )
+            self.tts = azure if settings.tts_provider == "azure" or azure.is_ready else ESpeakTTS(settings.ffmpeg_binary)
         else:
             self.tts = LocalPiperTTS(
                 model_name=settings.piper_model_name,
@@ -129,9 +131,11 @@ def create_app() -> FastAPI:
     @app.get("/health", response_model=HealthResponse)
     async def health(reg: ServiceRegistry = Depends(get_registry)) -> HealthResponse:
         llm_ready = await reg.llm.is_ready()
-        tts_ready = reg.settings.tts_enabled and (
-            reg.tts.is_ready if isinstance(reg.tts, AzureSpeechTTS) else reg.tts.is_loaded
-        )
+        if isinstance(reg.tts, LocalPiperTTS):
+            ready_to_speak = reg.tts.is_loaded
+        else:
+            ready_to_speak = not isinstance(reg.tts, AzureSpeechTTS) or reg.tts.is_ready
+        tts_ready = reg.settings.tts_enabled and ready_to_speak
         stt_ready = reg.stt.is_ready if isinstance(reg.stt, GroqSTT) else reg.stt.is_loaded
         overall = "ok" if (llm_ready and reg.retriever.count > 0) else "degraded"
         return HealthResponse(
@@ -332,7 +336,7 @@ def create_app() -> FastAPI:
                 detail={"code": "TTS_DISABLED", "message": "Layanan TTS sedang dinonaktifkan di server."},
             )
         try:
-            wav_bytes, tts_ms = await reg.tts.synthesize(
+            audio_bytes, tts_ms = await reg.tts.synthesize(
                 req.text, timeout_seconds=reg.settings.tts_timeout_seconds
             )
         except TTSSynthesisError as exc:
@@ -342,7 +346,7 @@ def create_app() -> FastAPI:
             ) from exc
 
         return Response(
-            content=wav_bytes,
+            content=audio_bytes,
             media_type=reg.tts.media_type,
             headers={
                 "X-TTS-Latency-Ms": f"{tts_ms:.2f}",

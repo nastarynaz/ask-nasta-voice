@@ -480,7 +480,8 @@ export default function App() {
                 {health?.llm_provider === 'groq-api' && (
                   <p className="mt-3 text-xs leading-relaxed text-maroon-muted">
                     Groq memproses rekaman dan pertanyaan untuk transkripsi dan jawaban.
-                    {health.tts_ready && ' Azure Speech memproses teks jawaban untuk pemutaran audio.'}
+                    {health.tts_ready && health.tts_model !== 'espeak-ng-id' &&
+                      ' Azure Speech memproses teks jawaban untuk pemutaran audio.'}
                   </p>
                 )}
               </form>
