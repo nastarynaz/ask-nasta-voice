@@ -39,7 +39,8 @@ from .schemas import (
     STTResponse,
     TTSRequest,
 )
-from .stt import LocalWhisperSTT, STTTimeoutError
+from .speech_api import AzureSpeechTTS, GroqSTT
+from .stt import LocalWhisperSTT, STTProviderError, STTTimeoutError
 from .tts import LocalPiperTTS, TTSSynthesisError, normalize_text_for_speech
 
 ABSTENTION_TEXT = (
@@ -53,16 +54,24 @@ class ServiceRegistry:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.retriever = PortfolioRetriever(settings.portfolio_data_path)
-        self.stt = LocalWhisperSTT(
-            model_size=settings.whisper_model,
-            device=settings.whisper_device,
-            compute_type=settings.whisper_compute_type,
-            cache_dir=settings.whisper_cache_dir,
-        )
-        self.tts = LocalPiperTTS(
-            model_name=settings.piper_model_name,
-            cache_dir=settings.piper_cache_dir,
-        )
+        if settings.stt_provider == "groq":
+            self.stt = GroqSTT(settings.groq_api_key, settings.groq_stt_model)
+        else:
+            self.stt = LocalWhisperSTT(
+                model_size=settings.whisper_model,
+                device=settings.whisper_device,
+                compute_type=settings.whisper_compute_type,
+                cache_dir=settings.whisper_cache_dir,
+            )
+        if settings.tts_provider == "azure":
+            self.tts = AzureSpeechTTS(
+                settings.azure_speech_key, settings.azure_speech_region, settings.azure_speech_voice
+            )
+        else:
+            self.tts = LocalPiperTTS(
+                model_name=settings.piper_model_name,
+                cache_dir=settings.piper_cache_dir,
+            )
         self.llm: LLMProvider = create_llm_provider(settings)
 
 
@@ -84,10 +93,11 @@ async def lifespan(app: FastAPI):
     if os.getenv("PRELOAD_MODELS", "0") == "1":
         def _preload_bg() -> None:
             try:
-                reg.stt.preload()
+                if isinstance(reg.stt, LocalWhisperSTT):
+                    reg.stt.preload()
             except Exception as exc:
                 logger.warning("STT preload failed (will lazy-load on request): %s", exc)
-            if settings.tts_enabled:
+            if settings.tts_enabled and isinstance(reg.tts, LocalPiperTTS):
                 try:
                     reg.tts.preload()
                 except Exception as exc:
@@ -119,14 +129,16 @@ def create_app() -> FastAPI:
     @app.get("/health", response_model=HealthResponse)
     async def health(reg: ServiceRegistry = Depends(get_registry)) -> HealthResponse:
         llm_ready = await reg.llm.is_ready()
-        tts_ready = reg.settings.tts_enabled and reg.tts.is_loaded
-        stt_ready = reg.stt.is_loaded
+        tts_ready = reg.settings.tts_enabled and (
+            reg.tts.is_ready if isinstance(reg.tts, AzureSpeechTTS) else reg.tts.is_loaded
+        )
+        stt_ready = reg.stt.is_ready if isinstance(reg.stt, GroqSTT) else reg.stt.is_loaded
         overall = "ok" if (llm_ready and reg.retriever.count > 0) else "degraded"
         return HealthResponse(
             status=overall,
-            stt_model=f"faster-whisper-{reg.settings.whisper_model}",
+            stt_model=reg.stt.model_name,
             stt_ready=stt_ready,
-            tts_model=reg.settings.piper_model_name,
+            tts_model=reg.tts.model_name,
             tts_ready=tts_ready,
             llm_provider=reg.llm.provider_name,
             llm_model=reg.llm.model_name,
@@ -165,7 +177,8 @@ def create_app() -> FastAPI:
             try:
                 raw_path.write_bytes(raw_bytes)
                 await run_in_threadpool(
-                    convert_to_wav_16k_mono, raw_path, wav_path, reg.settings.max_audio_seconds
+                    convert_to_wav_16k_mono, raw_path, wav_path,
+                    reg.settings.max_audio_seconds, reg.settings.ffmpeg_binary
                 )
                 duration_ms = inspect_wav_metrics(
                     wav_path,
@@ -183,6 +196,10 @@ def create_app() -> FastAPI:
             except STTTimeoutError as exc:
                 raise HTTPException(
                     status_code=504, detail={"code": "STT_TIMEOUT", "message": str(exc)}
+                ) from exc
+            except STTProviderError as exc:
+                raise HTTPException(
+                    status_code=exc.status_code, detail={"code": "STT_UNAVAILABLE", "message": str(exc)}
                 ) from exc
             finally:
                 for p in (raw_path, wav_path):
@@ -202,7 +219,7 @@ def create_app() -> FastAPI:
             transcript=transcript,
             duration_ms=duration_ms,
             stt_latency_ms=round(stt_ms, 2),
-            model=f"faster-whisper-{reg.settings.whisper_model}",
+            model=reg.stt.model_name,
         )
 
     def retrieve_question(req: AskRequest, reg: ServiceRegistry) -> tuple[str, list[PortfolioSourceItem], float]:
@@ -243,7 +260,7 @@ def create_app() -> FastAPI:
             raw_llm = await reg.llm.generate_raw(SYSTEM_PROMPT, user_prompt)
         except LLMProviderError as exc:
             raise HTTPException(
-                status_code=503,
+                status_code=exc.status_code,
                 detail={"code": "LLM_UNAVAILABLE", "message": str(exc)},
             ) from exc
         llm_ms = (time.perf_counter() - t_llm0) * 1000.0
@@ -320,16 +337,16 @@ def create_app() -> FastAPI:
             )
         except TTSSynthesisError as exc:
             raise HTTPException(
-                status_code=503,
+                status_code=exc.status_code,
                 detail={"code": "TTS_FAILED", "message": str(exc)},
             ) from exc
 
         return Response(
             content=wav_bytes,
-            media_type="audio/wav",
+            media_type=reg.tts.media_type,
             headers={
                 "X-TTS-Latency-Ms": f"{tts_ms:.2f}",
-                "X-TTS-Model": reg.settings.piper_model_name,
+                "X-TTS-Model": reg.tts.model_name,
                 "Cache-Control": "no-store",
             },
         )

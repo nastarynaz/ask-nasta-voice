@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -26,6 +27,7 @@ class Settings(BaseSettings):
     max_audio_seconds: float = 45.0
     min_audio_seconds: float = 0.25
     silence_rms_threshold: float = 120.0  # 16-bit PCM RMS below this is treated as empty/silent
+    ffmpeg_binary: str = "ffmpeg"
 
     # Speech-to-text (faster-whisper local)
     whisper_model: str = "base"
@@ -33,6 +35,10 @@ class Settings(BaseSettings):
     whisper_compute_type: str = "int8"
     whisper_timeout_seconds: float = 45.0
     whisper_cache_dir: str = str(BASE_DIR / ".cache" / "whisper")
+    stt_provider: Literal["local", "groq"] = "local"
+    groq_api_key: str = ""
+    groq_stt_model: str = "whisper-large-v3-turbo"
+    groq_llm_model: str = "openai/gpt-oss-20b"
 
     # Retrieval
     retrieval_top_k: int = 3
@@ -53,6 +59,10 @@ class Settings(BaseSettings):
     piper_model_name: str = "id_ID-news_tts-medium"
     piper_cache_dir: str = str(BASE_DIR / ".cache" / "piper")
     tts_timeout_seconds: float = 25.0
+    tts_provider: Literal["local", "azure"] = "local"
+    azure_speech_key: str = ""
+    azure_speech_region: str = ""
+    azure_speech_voice: str = "id-ID-GadisNeural"
 
     @property
     def cors_origin_list(self) -> list[str]:

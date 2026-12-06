@@ -58,6 +58,10 @@ ACRONYM_MAP = {
 class TTSSynthesisError(RuntimeError):
     """Raised when local Piper TTS synthesis fails or times out."""
 
+    def __init__(self, message: str, status_code: int = 503) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+
 
 def int_to_indonesian(n: int) -> str:
     """Convert non-negative integers up to billions into natural Indonesian words."""
@@ -168,6 +172,7 @@ class LocalPiperTTS:
     """Thread-safe Piper TTS synthesizer using official id_ID-news_tts-medium ONNX voice."""
 
     HF_BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main"
+    media_type = "audio/wav"
 
     def __init__(self, model_name: str = "id_ID-news_tts-medium", cache_dir: str | Path = ".cache/piper") -> None:
         self.model_name = model_name

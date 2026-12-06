@@ -3,7 +3,7 @@
 Asisten portofolio berbahasa Indonesia untuk menanyakan metode, hasil, dan kontribusi Nasta. Rekam pertanyaan atau ketik langsung, periksa transkrip, lalu kirim. Setiap jawaban berdasarkan sumber menampilkan sitasi yang bisa dibuka. Pemutar membacakan jawaban, bisa melompat ke bagian tertentu, dan memakai WAV yang sama saat dijeda atau diulang.
 
 - **Demo lengkap di Mac ini** melalui [localhost:3000](http://localhost:3000).
-- **Frontend publik** di [ask-nasta-voice.vercel.app](https://ask-nasta-voice.vercel.app). Halaman menampilkan contoh jawaban Kapanin dari pengujian dan tautan ke demo lokal. Pertanyaan baru melalui URL publik memerlukan backend HTTPS.
+- **Demo publik** di [ask-nasta-voice.vercel.app](https://ask-nasta-voice.vercel.app) memakai Groq untuk transkripsi dan pemilihan kutipan. Suara bawaan browser menjadi fallback selama Azure Speech belum dikonfigurasi.
 
 ## Jalankan lokal
 
@@ -95,6 +95,19 @@ Build Docker berhasil dan pemeriksaan otomatis lulus (9 backend, 2 frontend). Ca
 
 [Tangkapan layar abstensi](docs/assets/screenshot-abstention.png) · [Tangkapan layar penolakan izin pada viewport 390 px](docs/assets/screenshot-mic-denied.png)
 
-## Deployment
+## Deployment API di Vercel
 
-Proyek Vercel terpisah memakai direktori `frontend/`. Untuk mengaktifkan alur penuh di URL publik, jalankan backend dan Ollama pada host yang mendukung proses model persisten, lalu atur `VITE_API_BASE_URL` ke base URL HTTPS backend dan tambahkan origin Vercel di `CORS_ORIGINS`. Deployment saat ini memakai frontend statis. Vercel Functions memiliki batas payload 4,5 MB dan tidak menjalankan layanan Ollama Compose. [Batas Vercel Functions](https://vercel.com/docs/functions/limitations)
+Jalankan Vercel CLI dari **root repo** untuk membangun React dan FastAPI dalam satu proyek. Entry point [`main.py`](main.py) memilih Groq untuk STT dan LLM serta Azure untuk TTS. Paket Vercel memakai FFmpeg untuk validasi audio dan indeks retrieval yang sama. Varian Docker menjalankan model lokal.
+
+1. Tambahkan `GROQ_API_KEY` ke environment Preview dan Production sebagai **Secret**. Default-nya memakai `whisper-large-v3-turbo` dan `openai/gpt-oss-20b`.
+2. Untuk audio server, tambahkan `AZURE_SPEECH_KEY` sebagai **Secret** dan `AZURE_SPEECH_REGION` sesuai lokasi resource Azure Speech. Voice default `id-ID-GadisNeural` bisa diubah lewat `AZURE_SPEECH_VOICE`. Selama resource belum tersedia, aplikasi memakai suara Indonesia dari browser jika ada. Backend Azure menghasilkan MP3. Pemutaran browser bergantung pada suara yang terpasang dan mendukung putar, jeda, serta putar ulang.
+3. Deploy ke Preview, cek `/health`, lalu uji rekam, transkripsi, jawaban, dan audio sebelum deploy Production. Status `stt_ready`, `llm_ready`, dan `tts_ready` di mode API menunjukkan tersedianya konfigurasi kredensial. Panggilan langsung dibutuhkan untuk memverifikasi kredensial dan kuota.
+
+```sh
+vercel deploy --project ask-nasta-voice
+vercel deploy --project ask-nasta-voice --prod
+```
+
+API publik menerima maksimum 4 MiB untuk file audio, dengan durasi maksimum 45 detik. Vercel WAF membatasi POST `/api/` per IP. Audio yang sudah dinormalisasi dikirim ke Groq untuk transkripsi. Pertanyaan dan potongan sumber yang relevan dikirim ke Groq untuk pemilihan kutipan. Azure menerima teks jawaban jika TTS server aktif. Saat memakai fallback, suara diproses oleh mesin suara pilihan browser atau sistem operasi. [Vercel Functions limits](https://vercel.com/docs/functions/limitations) · [Groq STT](https://console.groq.com/docs/speech-to-text) · [Groq structured outputs](https://console.groq.com/docs/structured-outputs) · [Azure Speech REST](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech)
+
+Untuk mencoba build API secara lokal, build frontend dengan `npm --prefix frontend ci && npm --prefix frontend run build`, pasang `requirements.txt` root di virtualenv Python, lalu jalankan `python -m uvicorn main:app --port 8080` dengan kredensial di environment proses. Anda juga dapat menaruh kredensial di `backend/.env` yang diabaikan Git. Instruksi Docker di atas menjalankan varian model lokal.

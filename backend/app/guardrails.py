@@ -81,10 +81,12 @@ def validate_audio_upload(filename: str | None, content_type: str | None, size_b
         )
 
 
-def convert_to_wav_16k_mono(input_path: Path, output_path: Path, max_seconds: float) -> None:
+def convert_to_wav_16k_mono(
+    input_path: Path, output_path: Path, max_seconds: float, ffmpeg_binary: str = "ffmpeg"
+) -> None:
     """Decode uploaded audio using FFmpeg into 16kHz mono 16-bit PCM WAV."""
     cmd = [
-        "ffmpeg",
+        ffmpeg_binary,
         "-y",
         "-v",
         "error",

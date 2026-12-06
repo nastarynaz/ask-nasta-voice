@@ -1,0 +1,10 @@
+fastapi==0.117.1
+uvicorn==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.3
+pydantic-settings==2.6.1
+httpx==0.28.1
+imageio-ffmpeg==0.6.0
+rank-bm25==0.2.2
+scikit-learn==1.6.1
+numpy==2.2.1

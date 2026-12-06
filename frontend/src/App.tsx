@@ -14,6 +14,7 @@ import {
   Volume2,
 } from 'lucide-react'
 import { askPortfolio, fetchHealth, synthesizeSpeech, transcribeAudio } from './api'
+import { useDeviceSpeech } from './useDeviceSpeech'
 import type { AskResponse, HealthResponse, LatencyMetrics, PipelineStage } from './types'
 
 const SAMPLE_QUESTIONS = [
@@ -68,6 +69,8 @@ export default function App() {
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [ttsWarning, setTtsWarning] = useState<string | null>(null)
+  const [deviceAudio, setDeviceAudio] = useState(false)
+  const deviceSpeech = useDeviceSpeech(setTtsWarning)
   const [answerData, setAnswerData] = useState<AskResponse | null>(null)
   const [highlightedSourceId, setHighlightedSourceId] = useState<string | null>(null)
 
@@ -125,6 +128,8 @@ export default function App() {
   }, [audioUrl])
 
   function resetAudioPlayback() {
+    deviceSpeech.reset()
+    setDeviceAudio(false)
     audioElRef.current?.pause()
     setIsPlaying(false)
     setCurrentTime(0)
@@ -141,6 +146,7 @@ export default function App() {
     }
 
     audioElRef.current?.pause()
+    deviceSpeech.pause()
     setStage('requesting_mic')
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
@@ -157,9 +163,10 @@ export default function App() {
           ? 'audio/webm'
           : ''
 
-      const recorder = preferredMime
-        ? new MediaRecorder(stream, { mimeType: preferredMime })
-        : new MediaRecorder(stream)
+      const recorder = new MediaRecorder(stream, {
+        audioBitsPerSecond: 64_000,
+        ...(preferredMime ? { mimeType: preferredMime } : {}),
+      })
 
       recorder.ondataavailable = (ev) => {
         if (ev.data && ev.data.size > 0) {
@@ -262,6 +269,11 @@ export default function App() {
 
   async function prepareAudio(answer: string) {
     setTtsWarning(null)
+    if (health?.llm_provider === 'groq-api' && !health.tts_ready) {
+      setDeviceAudio(true)
+      setStage('ready')
+      return
+    }
     setStage('synthesizing_audio')
     try {
       const { blob, ttsLatencyMs } = await synthesizeSpeech(answer)
@@ -273,12 +285,17 @@ export default function App() {
       }))
     } catch (error) {
       if (!mountedRef.current) return
+      if (health?.llm_provider === 'groq-api') setDeviceAudio(true)
       setTtsWarning(error instanceof Error ? error.message : 'Audio gagal disiapkan.')
     }
     setStage('ready')
   }
 
   function handlePlayAudio() {
+    if (canPlayDevice && answerData) {
+      deviceSpeech.play(answerData.spoken_preview)
+      return
+    }
     if (!audioElRef.current || !audioUrl) return
     setTtsWarning(null)
     audioElRef.current.play().catch(
@@ -287,12 +304,20 @@ export default function App() {
   }
 
   function handlePauseAudio() {
+    if (canPlayDevice) {
+      deviceSpeech.pause()
+      return
+    }
     if (!audioElRef.current) return
     audioElRef.current.pause()
     setIsPlaying(false)
   }
 
   function handleReplayAudio() {
+    if (canPlayDevice && answerData) {
+      deviceSpeech.play(answerData.spoken_preview, true)
+      return
+    }
     if (!audioElRef.current || !audioUrl) return
     audioElRef.current.currentTime = 0
     handlePlayAudio()
@@ -307,8 +332,11 @@ export default function App() {
     stage === 'synthesizing_audio'
 
   const canAsk = connection === 'online' && Boolean(health?.llm_ready)
+  const canPlayDevice = deviceAudio && Boolean(deviceSpeech.voice)
+  const canPlay = Boolean(audioUrl) || canPlayDevice
+  const playing = isPlaying || deviceSpeech.playing
   const publicPreview = connection === 'offline' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-  const status = stage === 'ready' && audioUrl ? 'Jawaban siap dibaca dan diputar' : STATUS[stage]
+  const status = stage === 'ready' && canPlay ? 'Jawaban siap dibaca dan diputar' : STATUS[stage]
 
   return (
     <div className="min-h-screen">
@@ -449,6 +477,12 @@ export default function App() {
                     <AlertCircle size={17} aria-hidden="true" /> <span>{errorMsg}</span>
                   </div>
                 )}
+                {health?.llm_provider === 'groq-api' && (
+                  <p className="mt-3 text-xs leading-relaxed text-maroon-muted">
+                    Groq memproses rekaman dan pertanyaan untuk transkripsi dan jawaban.
+                    {health.tts_ready && ' Azure Speech memproses teks jawaban untuk pemutaran audio.'}
+                  </p>
+                )}
               </form>
 
               <aside aria-labelledby="examples-heading" className="rounded-2xl bg-maroon-surface p-4 sm:p-5">
@@ -555,22 +589,29 @@ export default function App() {
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
-                        onClick={isPlaying ? handlePauseAudio : handlePlayAudio}
-                        disabled={!audioUrl || stage === 'recording' || stage === 'requesting_mic'}
+                        onClick={playing ? handlePauseAudio : handlePlayAudio}
+                        disabled={!canPlay || stage === 'recording' || stage === 'requesting_mic'}
                         className="control primary"
                       >
-                        {isPlaying ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-                        {isPlaying ? 'Jeda' : 'Putar'}
+                        {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+                        {playing ? 'Jeda' : 'Putar'}
                       </button>
                       <button
                         type="button"
                         onClick={handleReplayAudio}
-                        disabled={!audioUrl || stage === 'recording' || stage === 'requesting_mic'}
+                        disabled={!canPlay || stage === 'recording' || stage === 'requesting_mic'}
                         className="control secondary"
                       >
                         <RotateCcw size={16} aria-hidden="true" /> Putar Ulang
                       </button>
                     </div>
+                    {deviceAudio && (
+                      <p role="status" className="mt-3 text-sm text-maroon-muted">
+                        {canPlayDevice
+                          ? 'Jawaban dibacakan dengan suara bahasa Indonesia dari browser.'
+                          : 'Suara bahasa Indonesia belum tersedia di browser ini. Jawaban bisa dibaca di atas.'}
+                      </p>
+                    )}
                     {ttsWarning && (
                       <>
                         <div role="status" className="notice mt-3">

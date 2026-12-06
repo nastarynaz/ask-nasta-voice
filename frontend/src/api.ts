@@ -10,7 +10,7 @@ async function parseErrorMessage(resp: Response, fallback: string): Promise<stri
   } catch {
     // Ignore non-JSON error bodies
   }
-  return fallback
+  return resp.status === 429 ? 'Terlalu banyak permintaan. Coba lagi sebentar.' : fallback
 }
 
 export async function fetchHealth(): Promise<HealthResponse> {

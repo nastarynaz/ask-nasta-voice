@@ -6,9 +6,12 @@ import asyncio
 from pathlib import Path
 import threading
 import time
+from typing import TYPE_CHECKING
 import wave
-from faster_whisper import WhisperModel
-import numpy as np
+
+if TYPE_CHECKING:
+    from faster_whisper import WhisperModel
+    import numpy as np
 
 DOMAIN_INITIAL_PROMPT = (
     "Pertanyaan portofolio Muhammad Khoirunas Nasta dalam bahasa Indonesia: "
@@ -19,6 +22,14 @@ DOMAIN_INITIAL_PROMPT = (
 
 class STTTimeoutError(TimeoutError):
     """Raised when local speech transcription exceeds the configured timeout."""
+
+
+class STTProviderError(RuntimeError):
+    """Raised when an external transcription provider fails."""
+
+    def __init__(self, message: str, status_code: int = 503) -> None:
+        super().__init__(message)
+        self.status_code = status_code
 
 
 class LocalWhisperSTT:
@@ -42,9 +53,15 @@ class LocalWhisperSTT:
     def is_loaded(self) -> bool:
         return self._model is not None
 
+    @property
+    def model_name(self) -> str:
+        return f"faster-whisper-{self.model_size}"
+
     def _get_model(self) -> WhisperModel:
         with self._lock:
             if self._model is None:
+                from faster_whisper import WhisperModel
+
                 if self.cache_dir:
                     Path(self.cache_dir).mkdir(parents=True, exist_ok=True)
                 self._model = WhisperModel(
@@ -61,6 +78,8 @@ class LocalWhisperSTT:
 
     def _load_wav_float32(self, wav_path: Path) -> np.ndarray:
         """Read 16kHz mono 16-bit PCM WAV directly into float32 numpy array, avoiding PyAV version quirks."""
+        import numpy as np
+
         with wave.open(str(wav_path), "rb") as wf:
             frames = wf.readframes(wf.getnframes())
         return np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
