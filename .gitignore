@@ -1,0 +1,22 @@
+# Python & venv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Model caches & local env
+.env
+backend/.env
+backend/.cache/
+frontend/.env.local
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vercel/
+
+# Temporary / artifacts
+*.wav
+*.webm
+*.log
+.DS_Store

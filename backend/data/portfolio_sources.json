@@ -1,0 +1,442 @@
+{
+  "version": "2026-12-06",
+  "source_site": "https://nasta.dev",
+  "documents": [
+    {
+      "id": "pionir-2025",
+      "title": "PIONIR Gadjah Mada 2025 — University Orientation Website",
+      "url": "https://nasta.dev/projects/pionir-2025",
+      "repo_url": null,
+      "live_demo": "https://pionir.ugm.ac.id/2025",
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "tailwindcss",
+        "gsap"
+      ],
+      "summary": "Contributed to the official orientation website used by 10,000+ incoming students, helping deliver navigation and content across university, faculty, activities, soft skills, and action plans. Project-level metrics: 1M+ website views and 75K+ returning visitors. 2025 · Web Development / Large-Scale Platform · IT Subdivision Staff, Website Development Contributor · PIONIR Gadjah Mada, Universitas Gadjah Mada.",
+      "personal_contribution": "IT Subdivision Staff / Website Development Contributor: berkontribusi pada navigasi situs dan penyajian konten orientasi program fakultas, aktivitas, soft skills, dan action plans.",
+      "method": "Dibangun dengan Next.js, React, Tailwind CSS, dan GSAP.",
+      "results": "Melayani 10.000+ mahasiswa baru UGM dengan total 1 juta+ tayangan halaman (website views) dan 75.000+ returning visitors.",
+      "interpretation_limits": "Metrik 1M+ views dan 75K+ returning visitors merupakan metrik tingkat proyek secara keseluruhan."
+    },
+    {
+      "id": "180dc-ugm",
+      "title": "180 Degrees Consulting UGM — Digital Ecosystem",
+      "url": "https://nasta.dev/projects/180dc-ugm",
+      "repo_url": null,
+      "live_demo": null,
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "tailwindcss",
+        "framer-motion",
+        "vercel-analytics"
+      ],
+      "summary": "Led the website’s evolution into a connected digital ecosystem for recruitment, event registration, publishing, and operations. Initiatives included centralized registration, an AI-powered visitor assistant, Articles & News, and a branded URL shortener. Highlights: 6,000+ unique users, 32,000+ engagements, and 270+ recruitment registrants through web registration; metrics cover different reporting scopes. 2025–2026 · Digital Transformation / Web Platform · IT Manager · 180 Degrees Consulting UGM.",
+      "personal_contribution": "IT Manager 180 Degrees Consulting UGM (2025–2026): memimpin perombakan situs web meliputi registrasi terpusat, Articles & News, asisten pengunjung berbasis AI, dan pemendek tautan bermerek.",
+      "method": "Platform web menggunakan Next.js, React, Tailwind CSS, Framer Motion, dan Vercel Analytics.",
+      "results": "Tercatat 270+ pendaftar rekrutmen melalui situs, 6.000+ unique users, dan 32.000+ engagements pada pelaporan situs terpisah.",
+      "interpretation_limits": "Metrik berasal dari cakupan pelaporan terpisah (pendaftaran rekrutmen vs analitik kunjungan situs)."
+    },
+    {
+      "id": "it-audit",
+      "title": "IT Audit with RiseIT Consulting",
+      "url": "https://nasta.dev/projects/it-audit",
+      "repo_url": null,
+      "live_demo": null,
+      "tech_stack": [
+        "icofr",
+        "itgc",
+        "coso",
+        "pcaob-as-2201",
+        "cobit-2019",
+        "bpm",
+        "rcm"
+      ],
+      "summary": "Led a 10-member team assessing 24 IT general controls for an anonymized digital certification industry client. Facilitated five client walkthroughs and coordinated business process mapping, risk-control assessments, and recommendations on access management, IT governance, network configuration, and incident response. Methods: ITGC, ICoFR, COSO, COBIT 2019, PCAOB AS 2201, BPM, RCM. Client identity, findings, documents, and evidence remain confidential. This engagement does not represent an independent audit opinion. 2026 · IT Audit / Governance, Risk & Compliance · Project Manager, IT Audit & Assurance · RiseIT Consulting (project engagement).",
+      "personal_contribution": "Project Manager IT Audit & Assurance di RiseIT Consulting: memimpin tim beranggotakan 10 orang, memfasilitasi 5 walkthrough klien, dan mengoordinasikan rekomendasi kontrol akses, tata kelola TI, konfigurasi jaringan, dan respons insiden.",
+      "method": "Penilaian IT General Controls (ITGC) dengan kerangka ICoFR, COSO, PCAOB AS 2201, COBIT 2019, Business Process Mapping (BPM), dan Risk-Control Matrix (RCM).",
+      "results": "Menilai 24 IT General Controls (ITGC) dan menyelesaikan 5 sesi walkthrough untuk klien di industri sertifikasi digital.",
+      "interpretation_limits": "Identitas klien, temuan rinci, dokumen, dan bukti bersifat rahasia. Keterlibatan ini bukan merupakan opini audit independen."
+    },
+    {
+      "id": "tiba-protocol",
+      "title": "TIBA Protocol — Tokenized Invoice Based on Arrival",
+      "url": "https://nasta.dev/projects/tiba-protocol",
+      "repo_url": null,
+      "live_demo": "https://tibaprotocol.xyz/",
+      "tech_stack": [
+        "monad",
+        "usdc",
+        "solidity",
+        "foundry",
+        "openzeppelin",
+        "privy",
+        "wagmi",
+        "viem",
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwindcss",
+        "express",
+        "supabase",
+        "maplibre"
+      ],
+      "summary": "Developed a team hackathon prototype addressing the 30–60-day payment gap in logistics. QR-based warehouse arrival verification enables an eligible carrier to claim 98% of the delivery fee from a funding pool; smart-contract controls help prevent duplicate payouts and enforce credit limits. Technologies: Monad testnet, USDC, smart contracts, QR-based arrival verification, Privy. Won 1st Place at Monad Blitz Jogja Vol. 2 on 24 October 2026. Prototype only; not a commercially launched financing service. 2026 · Web3 / Fintech / Hackathon · Team Member, Product Development.",
+      "personal_contribution": "Anggota tim pengembang prototipe untuk Monad Blitz Jogja Vol. 2; menghubungkan verifikasi kedatangan berbasis QR dengan pengecekan smart contract untuk mencegah pembayaran ganda dan menegakkan batas kredit di Monad testnet.",
+      "method": "Kurir memverifikasi kedatangan di gudang melalui kode QR. Smart contract Solidity di Monad testnet memeriksa kelayakan klaim, mencegah pembayaran ganda, dan menegakkan batas kredit. Tim memakai USDC untuk pembayaran prototipe.",
+      "results": "Meraih Juara 1 (1st Place) di Monad Blitz Jogja Vol. 2 (24 Oktober 2026). Prototipe memungkinkan kurir yang lolos verifikasi QR kedatangan gudang mengklaim uang muka 98% biaya pengiriman dari funding pool.",
+      "interpretation_limits": "Merupakan prototipe hackathon di jaringan testnet (Monad testnet), bukan layanan pembiayaan logistik yang diluncurkan secara komersial."
+    },
+    {
+      "id": "nesco-2026",
+      "title": "NESCO 2026 — Competition Website",
+      "url": "https://nasta.dev/projects/nesco-2026",
+      "repo_url": null,
+      "live_demo": "https://nesco.id/",
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "tailwindcss",
+        "gsap",
+        "framer-motion",
+        "vercel-analytics"
+      ],
+      "summary": "Led developers and designers through planning, development, and deployment of the national competition website, supporting event discovery, marketing, and participant registration. 2025–2026 · Web Development / Project Management · Head of Website Development Team · National Electrical Power System Competition.",
+      "personal_contribution": "Head of Website Development Team / Project Manager (2025–2026): memimpin developer dan desainer mulai dari perencanaan, pengembangan, hingga deployment situs kompetisi NESCO 2026.",
+      "method": "Next.js, React, Tailwind CSS, GSAP, Framer Motion, dan Vercel Analytics.",
+      "results": "Mendukung informasi cabang lomba, jadwal acara, dan pendaftaran peserta kompetisi tingkat nasional.",
+      "interpretation_limits": "Jumlah peserta/trafik NESCO 2026 tidak dicantumkan di sumber portofolio."
+    },
+    {
+      "id": "gatherlyy",
+      "title": "Gatherlyy",
+      "url": "https://nasta.dev/projects/gatherlyy",
+      "repo_url": null,
+      "live_demo": "https://gatherlyy.fun/",
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwindcss",
+        "node-js",
+        "express",
+        "mongodb",
+        "mongoose",
+        "tanstack-query",
+        "zod",
+        "midtrans"
+      ],
+      "summary": "A website for discovering local community events and booking tickets.",
+      "personal_contribution": "Pengembangan aplikasi web pencarian acara komunitas lokal dan pemesanan tiket.",
+      "method": "Next.js, React, TypeScript, Tailwind CSS, Node.js, Express, MongoDB, Mongoose, TanStack Query, Zod, dan Midtrans Snap Sandbox.",
+      "results": "Pengunjung dapat menelusuri kategori, mencari nama acara/kota, dan memesan tiket melalui sandbox pembayaran.",
+      "interpretation_limits": "Menggunakan Midtrans Snap Sandbox (lingkungan uji, bukan transaksi komersial produksi)."
+    },
+    {
+      "id": "civil-in-action",
+      "title": "14th Civil In Action",
+      "url": "https://nasta.dev/projects/civil-in-action",
+      "repo_url": null,
+      "live_demo": "https://civilinaction14th.com/",
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "tailwindcss",
+        "vercel-analytics"
+      ],
+      "summary": "The event website for the 14th Civil In Action, with competition information, eligibility requirements, and participant registration.",
+      "personal_contribution": "Developer pada situs web kompetisi teknik sipil 14th Civil In Action (2026).",
+      "method": "Next.js, React, Tailwind CSS, dan Vercel Analytics.",
+      "results": "Menyajikan empat cabang kompetisi, syarat kelayakan tim, dan alur pendaftaran.",
+      "interpretation_limits": "Tidak ada angka pendaftar spesifik di halaman proyek."
+    },
+    {
+      "id": "kmteti",
+      "title": "KMTETI FT UGM",
+      "url": "https://nasta.dev/projects/kmteti",
+      "repo_url": null,
+      "live_demo": "https://kmteti.org/",
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "tailwindcss",
+        "gsap"
+      ],
+      "summary": "Served as project manager for the KMTETI FT UGM website, which brings together student organization profiles, news, events, and services.",
+      "personal_contribution": "Project Manager untuk situs web Keluarga Mahasiswa Teknik Elektro dan Teknologi Informasi (KMTETI) FT UGM.",
+      "method": "Next.js, React, Tailwind CSS, dan GSAP.",
+      "results": "Menyatukan profil organisasi, berita, kegiatan mahasiswa, dan layanan KMTETI dalam satu situs.",
+      "interpretation_limits": "Tidak ada angka trafik spesifik pada halaman proyek KMTETI."
+    },
+    {
+      "id": "satu-teladan",
+      "title": "Satu Teladan — Alumni Community App",
+      "url": "https://nasta.dev/projects/satu-teladan",
+      "repo_url": null,
+      "live_demo": null,
+      "tech_stack": [
+        "react-native",
+        "expo",
+        "expo-router",
+        "typescript",
+        "nativewind",
+        "tailwindcss",
+        "supabase",
+        "zustand"
+      ],
+      "summary": "Managed development of a mobile platform connecting SMA Negeri 1 Yogyakarta alumni, aligning the technical team and alumni stakeholders around community needs. 100+ users referenced in CV. 2024–2025 · Mobile Application / Community · Project Manager · KATY Mentor.",
+      "personal_contribution": "Project Manager (2024–2025): mengelola pengembangan aplikasi komunitas alumni SMA Negeri 1 Yogyakarta dan menyelaraskan tim teknis dengan pemangku kepentingan alumni.",
+      "method": "Aplikasi mobile React Native, Expo, Expo Router, TypeScript, NativeWind, Tailwind CSS, Supabase, dan Zustand.",
+      "results": "Digunakan oleh 100+ pengguna aplikasi (dirujuk dalam CV).",
+      "interpretation_limits": "Angka 100+ pengguna mengacu pada ringkasan CV dan portofolio."
+    },
+    {
+      "id": "farmwise",
+      "title": "Farmwise — AI-Assisted Agriculture App",
+      "url": "https://nasta.dev/projects/farmwise",
+      "repo_url": "https://github.com/nastarynaz/Farmwise-Production",
+      "live_demo": null,
+      "tech_stack": [
+        "flutter",
+        "dart",
+        "node-js",
+        "express",
+        "gemini",
+        "langchain",
+        "mongodb",
+        "mongoose",
+        "firebase",
+        "zod"
+      ],
+      "summary": "Agriculture mobile app with AI-assisted plant scanning and chat, farm profiles, weather forecasts, and farm news. The project repository contains a Flutter frontend and a separate backend.",
+      "personal_contribution": "Mengembangkan aplikasi mobile pertanian dengan fitur pemindaian tanaman berbantuan AI, chat, profil kebun, prakiraan cuaca, dan berita.",
+      "method": "Frontend Flutter (Dart) dan backend terpisah Node.js/Express, MongoDB/Mongoose, Firebase Admin, LangChain, Gemini, dan Zod.",
+      "results": "Aplikasi mobile lintas platform dengan deteksi anomali tanaman dan asisten tanya jawab.",
+      "interpretation_limits": "Tidak ada metrik akurasi deteksi penyakit tanaman yang dicantumkan pada sumber portofolio."
+    },
+    {
+      "id": "kapanin",
+      "title": "Kapanin",
+      "url": "https://nasta.dev/projects/kapanin",
+      "repo_url": "https://github.com/nastarynaz/Kapanin",
+      "live_demo": "https://kapanin-diskon.vercel.app/",
+      "tech_stack": [
+        "react",
+        "vite",
+        "typescript",
+        "recharts",
+        "python",
+        "pandas",
+        "numpy",
+        "scikit-learn",
+        "jupyter",
+        "joblib",
+        "supabase",
+        "express",
+        "vercel"
+      ],
+      "summary": "An AI app that helps retailers decide when to offer a discount and how much to discount. It compares four options based on stock, remaining selling time, and estimated sales, then recommends the best option within margin limits. The demo uses simulated data.",
+      "personal_contribution": "Pengembang aplikasi machine learning penentu waktu dan besaran diskon ritel untuk proyek tim Kapanin.",
+      "method": "Kapanin melatih satu model T-Learner scikit-learn untuk tiap opsi diskon 0%, 5%, 10%, dan 15%. Model mempertimbangkan stok, sisa waktu penjualan, dan estimasi penjualan, lalu memilih opsi dengan estimasi laba tertinggi yang memenuhi margin minimal 5% dari harga normal. Demo memakai data simulasi.",
+      "results": "Pada eksperimen simulator sintetis (80 produk, 80.320 baris produk-hari; split uji 7.360 baris), IPS mean profit T-Learner sebesar -1734,36 dibanding tanpa diskon -8466,24 (delta IPS +6731,88). Untuk peramalan demand mingguan (test split), ewma_tuned mencatat MAE 3,07 dan WAPE 26,52% (hampir setara mean_4: MAE 3,07, WAPE 26,55%). Pengujian formal Modul 11 mencatat 36 dari 36 test case lulus.",
+      "interpretation_limits": "Demo memakai data simulasi sintetis (6.843 produk katalog, 209.929 transaksi hingga 30 Sep 2026, 1 snapshot stok 1 Okt 2026). Dalam run_manifest.json tercatat real_store_validated=false dan backend_eligible=false: T-Learner dilatih dan diuji hanya pada panel simulator acak, belum mengukur efek kausal diskon toko nyata, dan tidak diterapkan langsung ke toko atau Supabase."
+    },
+    {
+      "id": "drowsiness-detection",
+      "title": "Drowsiness Detection",
+      "url": "https://nasta.dev/projects/drowsiness-detection",
+      "repo_url": "https://github.com/nastarynaz/pomodoro-drowsiness-detection",
+      "live_demo": null,
+      "tech_stack": [
+        "python",
+        "opencv",
+        "tensorflow",
+        "flask",
+        "numpy",
+        "pillow"
+      ],
+      "summary": "Built a Python prototype that uses OpenCV and Keras models to analyze webcam video and uploaded images for signs of drowsiness. The Flask interface reports detection results and session statistics.",
+      "personal_contribution": "Membangun prototipe deteksi kantuk real-time dan menghubungkan pipeline computer vision ke antarmuka web Flask.",
+      "method": "OpenCV mendeteksi wajah dan mata dengan Haar Cascade. Dua model TensorFlow/Keras membaca kondisi mata dan mendeteksi gerakan menguap dari area gambar yang diproses. Antarmuka Flask menampilkan hasil deteksi dan statistik sesi.",
+      "results": "Prototipe berjalan pada feed webcam real-time maupun gambar unggahan melalui antarmuka Flask yang menampilkan status deteksi, skor confidence, dan statistik sesi.",
+      "interpretation_limits": "Merupakan prototipe lokal (Flask + webcam/upload) tanpa klaim akurasi benchmark klinis/lapangan pada sumber portofolio; dependensi membutuhkan kompatibilitas Python 3.11/3.12 untuk beberapa paket vision lama."
+    },
+    {
+      "id": "alberta-wildfire",
+      "title": "Alberta Wildfire — PCA Analysis",
+      "url": "https://nasta.dev/projects/alberta-wildfire",
+      "repo_url": null,
+      "live_demo": null,
+      "tech_stack": [
+        "python",
+        "jupyter",
+        "pandas",
+        "scikit-learn",
+        "matplotlib"
+      ],
+      "summary": "Analyzed 25,321 wildfire incident records with 15 features and evaluated the variance explained by the resulting principal components.",
+      "personal_contribution": "Berperan sebagai Analyst: menerapkan Principal Component Analysis (PCA) dan mengevaluasi proporsi varians yang berhasil dijelaskan oleh komponen utama.",
+      "method": "Analisis Principal Component Analysis (PCA) menggunakan Python, pandas, scikit-learn, dan Matplotlib di Jupyter terhadap 15 fitur awal. Jumlah komponen akhir belum tersedia di ringkasan publik yang digunakan.",
+      "results": "Nasta mengevaluasi varians yang dijelaskan oleh komponen utama dari 25.321 catatan insiden kebakaran hutan Alberta. Jumlah komponen akhir dan persentase varians pasti belum tersedia di ringkasan publik yang digunakan.",
+      "interpretation_limits": "Ringkasan publik belum mencantumkan jumlah komponen akhir, persentase varians pasti, atau model prediktif hilir."
+    },
+    {
+      "id": "caliber",
+      "title": "CALIBER Knowledge Hub",
+      "url": "https://nasta.dev/projects/caliber",
+      "repo_url": "https://github.com/nastarynaz/caliber",
+      "live_demo": null,
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwindcss",
+        "supabase",
+        "gemini"
+      ],
+      "summary": "Contributed to a manufacturing knowledge hub pilot with equipment records, document review workflows, and a Gemini assistant that cites authorized evidence. The repository includes a demo mode and a connected workspace built with Next.js and Supabase.",
+      "personal_contribution": "Berkontribusi pada pilot knowledge hub manufaktur dengan catatan peralatan, alur review dokumen, dan asisten Gemini yang mensitasi bukti yang diizinkan pengguna.",
+      "method": "Next.js, React, TypeScript, Tailwind CSS, Supabase, dan Gemini (dengan mode demo terisolasi dan workspace terhubung).",
+      "results": "Menyediakan workspace pilot untuk insinyur dan tim dokumen dengan sitasi berbasis otorisasi peran.",
+      "interpretation_limits": "Merupakan aplikasi pilot manufaktur; belum ada metrik adopsi produksi publik pada portofolio."
+    },
+    {
+      "id": "foodsave",
+      "title": "FoodSave",
+      "url": "https://nasta.dev/projects/foodsave",
+      "repo_url": "https://github.com/nastarynaz/foodsave",
+      "live_demo": null,
+      "tech_stack": [
+        "csharp",
+        "dotnet",
+        "wpf",
+        "avalonia",
+        "postgresql"
+      ],
+      "summary": "Worked as backend developer on a team-built C# desktop app for tracking household food stock and expiration dates. The app uses PostgreSQL and suggests recipes based on ingredients on hand.",
+      "personal_contribution": "Backend Developer pada tim FoodSave.",
+      "method": "Aplikasi desktop C# (.NET, WPF/Avalonia) dengan basis data PostgreSQL untuk pencatatan stok makanan, tanggal kedaluwarsa, pengingat, dan rekomendasi resep dari bahan tersedia.",
+      "results": "Mendukung fitur CRUD stok makanan, pelacakan tanggal kedaluwarsa, pengingat bahan mendekati kedaluwarsa, dan rekomendasi resep bertema Climate Action.",
+      "interpretation_limits": "Proyek aplikasi desktop tim berbasis WPF/PostgreSQL; tidak ada metrik pengurangan limbah lapangan yang dipublikasikan di sumber."
+    },
+    {
+      "id": "equiptrack",
+      "title": "EquipTrack",
+      "url": "https://nasta.dev/projects/equiptrack",
+      "repo_url": "https://github.com/nastarynaz/equiptrack-aws",
+      "live_demo": null,
+      "tech_stack": [
+        "aws",
+        "docker",
+        "docker-compose",
+        "nginx",
+        "node-js",
+        "javascript",
+        "express",
+        "mysql"
+      ],
+      "summary": "Built a laboratory equipment inventory app for a cloud computing course. Containerized its Nginx frontend, Express API, and MySQL database with Docker Compose and verified service connectivity in an AWS Academy environment.",
+      "personal_contribution": "Memaketkan frontend Nginx, API Express, dan basis data MySQL dengan Docker Compose serta memverifikasi konektivitas antar-layanan di lingkungan AWS Academy.",
+      "method": "Arsitektur container Track B dengan Nginx (loopback), Express API (Node.js/JavaScript), dan MySQL; hanya frontend yang mengekspos port host, dengan endpoint /health yang mengecek query MySQL.",
+      "results": "Kedua image aplikasi berhasil dibangun dan Compose stack lulus uji konektivitas di AWS Academy Cloud9 (us-east-1, Amazon Linux 2023) dengan image terverifikasi di Amazon ECR.",
+      "interpretation_limits": "Aplikasi inventaris laboratorium skala kecil untuk mata kuliah Cloud Computing UGM pada lingkungan lab AWS Academy."
+    },
+    {
+      "id": "rumah-belajar",
+      "title": "Rumah Belajar",
+      "url": "https://nasta.dev/projects/rumah-belajar",
+      "repo_url": "https://github.com/nastarynaz/rumahbelajar",
+      "live_demo": null,
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwindcss",
+        "supabase",
+        "zod"
+      ],
+      "summary": "Built Tangga Angka, a private web app that guides volunteers through one-on-one numeracy assessments and records the highest level that meets the assessment criteria.",
+      "personal_contribution": "Membangun alur web Tangga Angka bagi relawan Rumah Belajar untuk menjalankan sesi asesmen numerasi satu-lawan-satu, meninjau respons, dan melaporkan level tertinggi yang memenuhi kriteria.",
+      "method": "Next.js, React, TypeScript, Tailwind CSS, Supabase, dan Zod.",
+      "results": "Memisahkan tampilan kartu soal untuk anak dan pencatatan respons untuk relawan.",
+      "interpretation_limits": "Merupakan alat asesmen privat untuk relawan tanpa angka statistik hasil siswa yang dipublikasikan."
+    },
+    {
+      "id": "rafif-dewa",
+      "title": "Rafif–Dewa",
+      "url": "https://nasta.dev/projects/rafif-dewa",
+      "repo_url": "https://github.com/nastarynaz/rafifdewa",
+      "live_demo": "https://rafifdewa.vercel.app/",
+      "tech_stack": [
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwindcss",
+        "supabase",
+        "gsap",
+        "recharts",
+        "zod"
+      ],
+      "summary": "Built a campaign website for a student organization election, with candidate profiles, proposals, a community survey with aggregate results, a calendar, and a private feedback channel.",
+      "personal_contribution": "Membangun situs kampanye pemilihan organisasi mahasiswa beserta survei komunitas, hasil agregat, kalender, dan kanal umpan balik privat.",
+      "method": "Next.js, React, TypeScript, Tailwind CSS, Supabase, GSAP, Recharts, dan Zod.",
+      "results": "Menyatukan profil kandidat, program kerja, agenda kampanye, dan survei komunitas.",
+      "interpretation_limits": "Proyek situs kampanye mahasiswa tanpa metrik suara/trafik di sumber."
+    },
+    {
+      "id": "jogja-weekend-mobility",
+      "title": "Jogja Weekend Mobility",
+      "url": "https://nasta.dev/projects/jogja-weekend-mobility",
+      "repo_url": "https://github.com/nastarynaz/korelasi-wisata-jogja-weekend",
+      "live_demo": null,
+      "tech_stack": [
+        "python",
+        "jupyter",
+        "pandas",
+        "numpy",
+        "matplotlib",
+        "seaborn"
+      ],
+      "summary": "Worked on a team study comparing observed daytime device presence on weekdays and weekends in selected tourism areas of Yogyakarta. Six of seven case areas met the dataset coverage threshold.",
+      "personal_contribution": "Anggota tim studi Human Mobility yang membandingkan aktivitas perangkat siang hari pada hari kerja dan akhir pekan di kawasan wisata DIY.",
+      "method": "Memisahkan periode Desember 2021 dan 1 Jan–15 Feb 2022 karena perubahan sampel, menyaring wilayah dengan cakupan data >=90% pada tiap periode, menggunakan hari dengan 10 jam penuh (08.00–17.00), tanpa mengisi data hilang dengan nol. Data bersumber dari JogjaPulse/UGM, Visiting Jogja, dan OpenStreetMap.",
+      "results": "6 dari 7 wilayah studi kasus memenuhi ambang cakupan data untuk perbandingan aktivitas akhir pekan vs hari kerja.",
+      "interpretation_limits": "Merupakan studi kasus pada 7 wilayah terpilih (bukan inventaris lengkap seluruh destinasi DIY), dan jumlah perangkat teramati merefleksikan aktivitas agregat area, bukan sensus pengunjung individual."
+    },
+    {
+      "id": "profile-journey",
+      "title": "Profil, Pendidikan & Pengalaman Muhammad Khoirunas (Nasta)",
+      "url": "https://nasta.dev/journey",
+      "repo_url": null,
+      "live_demo": "https://nasta.dev/journey",
+      "tech_stack": [
+        "React",
+        "Next.js",
+        "React Native",
+        "Python",
+        "TypeScript",
+        "ITGC Audit"
+      ],
+      "summary": "Muhammad Khoirunas (Nasta / RicoRynaz) adalah mahasiswa Teknik Informasi (Information Engineering) Universitas Gadjah Mada (2024–2028, semester 5, IPK 3.51/4.00), alumni SMA Negeri 1 Yogyakarta (MIPA, nilai akhir 91.67). Bahasa Indonesia asli (UKBI 713) dan Bahasa Inggris B2 (IELTS 6.5).",
+      "personal_contribution": "Vice President & Co-Founder UGM Blockchain Club (Nov 2025–sekarang, tim 50+ anggota, 5+ mitra industri); Project Manager of IT Audit & Assurance di RiseIT Consulting (Jun–Agu 2026); Manager of IT di 180 Degrees Consulting UGM (Agu 2025–Jun 2026); Project Manager Satu Teladan (Agu 2024–Agu 2025).",
+      "method": "Pengembangan perangkat lunak web/mobile, machine learning, Web3, dan tata kelola/audit TI (ITGC).",
+      "results": "Membangun 19 proyek terdokumentasi di nasta.dev serta memimpin organisasi mahasiswa dan tim audit.",
+      "interpretation_limits": "Data mencerminkan informasi publik pada halaman Journey di nasta.dev per Desember 2026."
+    },
+    {
+      "id": "achievements-summary",
+      "title": "Prestasi & Penghargaan Muhammad Khoirunas (Nasta)",
+      "url": "https://nasta.dev/achievements",
+      "repo_url": null,
+      "live_demo": "https://nasta.dev/achievements",
+      "tech_stack": [],
+      "summary": "Terdapat 17 pencapaian terdokumentasi pada halaman Achievements nasta.dev, antara lain: 1st Place Monad Blitz Jogja Vol. 2 (TIBA Protocol, Okt 2026), Indonesia Runner-up AstraZeneca Project iDEA (2026), 2nd Runner-Up DIGIN 2025: FUSION Business-IT Case Competition BINUS (2026), Finalist Youthpreneur 3.0 USU (2026), 3rd Runner-Up Energy Policy Case Competition Revogy SRE UGM (2025), 5th Finalist COMPFEST 17 Business-IT UI (2025), Top 10 Diponegoro Business Case Competition (2024), Honorable Mention CSS Battle TETI Programming Week (2024), dan Bronze Award SASMO (2015).",
+      "personal_contribution": "Partisipasi individu maupun tim dalam hackathon, kompetisi kasus bisnis-TI, olimpiade matematika, dan pemrograman.",
+      "method": "Kurasi daftar prestasi terverifikasi dari halaman Achievements nasta.dev.",
+      "results": "17 penghargaan dan capaian kompetisi dari 2015 hingga Oktober 2026.",
+      "interpretation_limits": "Detail skor masing-masing kompetisi di luar peringkat dan tahun tidak dipublikasikan pada halaman Achievements."
+    }
+  ]
+}

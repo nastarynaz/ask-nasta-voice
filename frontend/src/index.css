@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-maroon: #723d46;
+  --color-maroon-hover: #683840;
+  --color-maroon-deep: #3f2227;
+  --color-maroon-muted: #a17d83;
+  --color-maroon-border: #d3c3c6;
+  --color-maroon-surface: #f1eced;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #3f2227;
+}

@@ -1,0 +1,163 @@
+{
+  "measured_at_utc": "2026-12-06T11:32:25.918584+00:00",
+  "input": "macOS Damayanti (id_ID), synthetic speech encoded as WebM Opus",
+  "n_samples": 5,
+  "health": {
+    "status": "ok",
+    "stt_model": "faster-whisper-base",
+    "stt_ready": true,
+    "tts_model": "id_ID-news_tts-medium",
+    "tts_ready": true,
+    "llm_provider": "ollama-local",
+    "llm_model": "qwen2.5:1.5b",
+    "llm_ready": true,
+    "sources_count": 21
+  },
+  "stage_statistics": {
+    "stt_ms": {
+      "n": 5,
+      "median": 975.56
+    },
+    "retrieval_ms": {
+      "n": 5,
+      "median": 23.48
+    },
+    "llm_ms": {
+      "n": 5,
+      "median": 3388.05
+    },
+    "tts_ms": {
+      "n": 5,
+      "median": 1350.91
+    },
+    "wer": {
+      "n": 5,
+      "median": 0.3333
+    }
+  },
+  "raw_trials": [
+    {
+      "id": "kapanin",
+      "reference": "Bagaimana model Kapanin memilih diskon?",
+      "transcript": "Bagaimana model Kapanin memilih diskon?",
+      "wer": 0.0,
+      "stt_ms": 2538.81,
+      "stt_wall_ms": 3810.5,
+      "submitted_question": "Bagaimana model Kapanin memilih diskon?",
+      "grounded": true,
+      "citations": [
+        "kapanin"
+      ],
+      "expected_source": "kapanin",
+      "retrieved_sources": [
+        "kapanin"
+      ],
+      "retrieval_ms": 61.78,
+      "answer": "Kapanin melatih satu model T-Learner scikit-learn untuk tiap opsi diskon 0%, 5%, 10%, dan 15%. Model mempertimbangkan stok, sisa waktu penjualan, dan estimasi penjualan, lalu memilih opsi dengan estimasi laba tertinggi yang memenuhi margin minimal 5% dari harga normal. Demo memakai data simulasi. [kapanin]",
+      "llm_ms": 15629.32,
+      "tts_ms": 6456.45,
+      "tts_wall_ms": 6632.82,
+      "tts_wav_bytes": 1122892
+    },
+    {
+      "id": "drowsiness",
+      "reference": "Apa fungsi Keras dan OpenCV di Drowsiness Detection?",
+      "transcript": "Apa fungsi Keras dan OpenCV di Drowsiness Detection?",
+      "wer": 0.0,
+      "stt_ms": 6228.95,
+      "stt_wall_ms": 7153.4,
+      "submitted_question": "Apa fungsi Keras dan OpenCV di Drowsiness Detection?",
+      "grounded": true,
+      "citations": [
+        "drowsiness-detection"
+      ],
+      "expected_source": "drowsiness-detection",
+      "retrieved_sources": [
+        "drowsiness-detection"
+      ],
+      "retrieval_ms": 25.9,
+      "answer": "OpenCV mendeteksi wajah dan mata dengan Haar Cascade. Dua model TensorFlow/Keras membaca kondisi mata dan mendeteksi gerakan menguap dari area gambar yang diproses. Antarmuka Flask menampilkan hasil deteksi dan statistik sesi. [drowsiness-detection]",
+      "llm_ms": 4860.13,
+      "tts_ms": 3612.6,
+      "tts_wall_ms": 3776.12,
+      "tts_wav_bytes": 733260
+    },
+    {
+      "id": "alberta_pca",
+      "reference": "Berapa komponen PCA yang dipakai pada proyek Alberta Wildfire?",
+      "transcript": "Berapa komponin PTA yang dipakai pada Proyed Albertawilviri?",
+      "wer": 0.5556,
+      "stt_ms": 975.56,
+      "stt_wall_ms": 1179.99,
+      "submitted_question": "Berapa komponen PCA yang dipakai pada proyek Alberta Wildfire?",
+      "grounded": true,
+      "citations": [
+        "alberta-wildfire"
+      ],
+      "expected_source": "alberta-wildfire",
+      "retrieved_sources": [
+        "alberta-wildfire"
+      ],
+      "retrieval_ms": 8.61,
+      "answer": "Analisis Principal Component Analysis (PCA) menggunakan Python, pandas, scikit-learn, dan Matplotlib di Jupyter terhadap 15 fitur awal. Jumlah komponen akhir belum tersedia di ringkasan publik yang digunakan. [alberta-wildfire]",
+      "llm_ms": 1998.93,
+      "tts_ms": 1139.4,
+      "tts_wall_ms": 1223.21,
+      "tts_wav_bytes": 648508
+    },
+    {
+      "id": "tiba_protocol",
+      "reference": "Bagaimana TIBA Protocol memverifikasi kedatangan kurir di Monad testnet?",
+      "transcript": "Bagaimana T-BAPLO telah memverifikasi ke datangkan kurir di monat tes penet?",
+      "wer": 0.8889,
+      "stt_ms": 804.48,
+      "stt_wall_ms": 1009.25,
+      "submitted_question": "Bagaimana TIBA Protocol memverifikasi kedatangan kurir di Monad testnet?",
+      "grounded": true,
+      "citations": [
+        "tiba-protocol"
+      ],
+      "expected_source": "tiba-protocol",
+      "retrieved_sources": [
+        "tiba-protocol"
+      ],
+      "retrieval_ms": 7.34,
+      "answer": "Kurir memverifikasi kedatangan di gudang melalui kode QR. Smart contract Solidity di Monad testnet memeriksa kelayakan klaim, mencegah pembayaran ganda, dan menegakkan batas kredit. Tim memakai USDC untuk pembayaran prototipe. [tiba-protocol]",
+      "llm_ms": 2932.15,
+      "tts_ms": 1019.94,
+      "tts_wall_ms": 1064.18,
+      "tts_wav_bytes": 709196
+    },
+    {
+      "id": "it_audit",
+      "reference": "Apa peran Nasta dalam IT Audit di RiseIT Consulting?",
+      "transcript": "Apa peran Nasta dalam IT audit diri, ITGC?",
+      "wer": 0.3333,
+      "stt_ms": 732.73,
+      "stt_wall_ms": 891.27,
+      "submitted_question": "Apa peran Nasta dalam IT Audit di RiseIT Consulting?",
+      "grounded": true,
+      "citations": [
+        "it-audit",
+        "profile-journey"
+      ],
+      "expected_source": "it-audit",
+      "retrieved_sources": [
+        "it-audit",
+        "profile-journey"
+      ],
+      "retrieval_ms": 23.48,
+      "answer": "Penilaian IT General Controls (ITGC) dengan kerangka ICoFR, COSO, PCAOB AS 2201, COBIT 2019, Business Process Mapping (BPM), dan Risk-Control Matrix (RCM). [it-audit]\n\nPengembangan perangkat lunak web/mobile, machine learning, Web3, dan tata kelola/audit TI (ITGC). [profile-journey]",
+      "llm_ms": 3388.05,
+      "tts_ms": 1350.91,
+      "tts_wall_ms": 1386.35,
+      "tts_wav_bytes": 1059644
+    }
+  ],
+  "abstention_check": {
+    "question": "Berapa harga saham Apple hari ini?",
+    "grounded": false,
+    "abstention_reason": "INSUFFICIENT_EVIDENCE",
+    "answer": "Informasi ini belum tersedia di sumber portofolio Nasta."
+  }
+}
