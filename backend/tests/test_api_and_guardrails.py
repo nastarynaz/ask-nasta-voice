@@ -10,6 +10,7 @@ import struct
 import wave
 
 from fastapi.testclient import TestClient
+import httpx
 import pytest
 
 from app.config import Settings
@@ -18,7 +19,7 @@ from app.guardrails import (
     contains_prompt_injection_signal,
     parse_and_validate_llm_output,
 )
-from app.llm import LLMProvider
+from app.llm import LLMProvider, OllamaProvider, SYSTEM_PROMPT, build_grounded_user_prompt
 from app.main import ServiceRegistry, create_app, get_registry
 from app.stt import STTTimeoutError
 from app.tts import TTSSynthesisError, normalize_text_for_speech
@@ -171,6 +172,40 @@ def test_ask_stream_reports_generation_then_validated_result():
     stage, final = map(json.loads, response.text.splitlines())
     assert stage == {"stage": "answering"}
     assert final["result"]["citations"][0]["source_id"] == "kapanin"
+
+
+@pytest.mark.asyncio
+async def test_ollama_focuses_a_personal_role_without_hiding_other_requested_fields(monkeypatch):
+    _, registry = build_test_client()
+    provider = OllamaProvider("http://ollama:11434", "qwen2.5:1.5b")
+    requests = []
+
+    def respond(request):
+        data = json.loads(request.content)
+        requests.append(data)
+        return httpx.Response(200, json={"message": {"content": '{"evidence":["1:personal_contribution"]}'}})
+
+    client_type = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kwargs: client_type(
+        transport=httpx.MockTransport(respond), **kwargs
+    ))
+    role_question = "Apa peran Nasta dalam IT Audit di RiseIT Consulting?"
+    role_sources = registry.retriever.retrieve(role_question)
+    raw = await provider.generate_raw(SYSTEM_PROMPT, build_grounded_user_prompt(role_question, role_sources))
+    response = parse_and_validate_llm_output(raw, [source.id for source in role_sources])
+    assert "Project Manager" in response.answer
+
+    role_payload = requests[0]
+    role_options = role_payload["format"]["properties"]["evidence"]
+    assert role_options["maxItems"] == 1
+    assert all(key.endswith(":personal_contribution") for key in role_options["items"]["enum"])
+
+    combined_question = "Ceritakan kontribusi Nasta di TIBA Protocol dan hasil hackathon-nya."
+    combined_sources = registry.retriever.retrieve(combined_question)
+    await provider.generate_raw(SYSTEM_PROMPT, build_grounded_user_prompt(combined_question, combined_sources))
+    combined_options = requests[1]["format"]["properties"]["evidence"]["items"]["enum"]
+    assert "1:personal_contribution" in combined_options
+    assert "1:results" in combined_options
 
 
 def test_stt_audio_guardrails_empty_corrupt_silent_long_and_timeout(monkeypatch):

@@ -1,9 +1,9 @@
 # Ask Nasta Voice
 
-Asisten portofolio berbahasa Indonesia. Rekam pertanyaan atau ketik langsung, periksa transkrip, lalu kirim untuk mendapat jawaban dengan sitasi. Pemutar membacakan jawaban dan bisa menjeda atau mengulang WAV yang sama.
+Asisten portofolio berbahasa Indonesia untuk menanyakan metode, hasil, dan kontribusi Nasta. Rekam pertanyaan atau ketik langsung, periksa transkrip, lalu kirim. Setiap jawaban berdasarkan sumber menampilkan sitasi yang bisa dibuka. Pemutar membacakan jawaban, bisa melompat ke bagian tertentu, dan memakai WAV yang sama saat dijeda atau diulang.
 
 - **Demo lengkap di Mac ini** melalui [localhost:3000](http://localhost:3000).
-- **Frontend publik** di [ask-nasta-voice.vercel.app](https://ask-nasta-voice.vercel.app). Halaman menampilkan status backend dan tautan ke demo lokal. URL publik belum memiliki backend HTTPS untuk inferensi.
+- **Frontend publik** di [ask-nasta-voice.vercel.app](https://ask-nasta-voice.vercel.app). Halaman menampilkan contoh jawaban Kapanin dari pengujian dan tautan ke demo lokal. Pertanyaan baru melalui URL publik memerlukan backend HTTPS.
 
 ## Jalankan lokal
 
@@ -15,7 +15,7 @@ docker compose ps
 curl -fsS http://localhost:3000/health
 ```
 
-Buka [localhost:3000](http://localhost:3000). Coba pertanyaan “Bagaimana model Kapanin memilih diskon?” Tekan **Rekam**, bicara, tekan **Berhenti**, koreksi teks, lalu tekan **Kirim**. Jawaban muncul sebelum audio selesai disiapkan. **Putar**, **Jeda**, dan **Putar Ulang** memakai audio yang tersimpan di memori tab.
+Buka [localhost:3000](http://localhost:3000). Coba pertanyaan “Bagaimana model Kapanin memilih diskon?” Tekan **Rekam**, bicara, tekan **Berhenti**, koreksi teks, lalu tekan **Kirim**. Jawaban muncul sebelum audio selesai disiapkan. Pilih sitasi untuk membuka sumber dan melihat batas interpretasinya. Jika TTS gagal, **Coba audio lagi** menjalankan ulang sintesis dengan jawaban yang sama.
 
 Pada startup pertama, `ollama-init` mengunduh Qwen sebelum backend dimulai. Backend memuat Whisper dan Piper di latar belakang. Gunakan `/health` untuk melihat `stt_ready`, `tts_ready`, dan `llm_ready`. Docker menyimpan bobot di tiga named volume agar restart berikutnya memakai cache. Volume terukur berisi sekitar 142 MiB untuk Whisper dan 61 MiB untuk Piper. Tag Ollama melaporkan unduhan 986 MB untuk Qwen. Ukuran tersebut di luar layer image Docker. Opsi port, provider, cache, dan timeout ada di [`.env.example`](.env.example) serta [Compose](docker-compose.yml).
 
@@ -43,13 +43,13 @@ flowchart LR
 | Retrieval | Backend Docker, 21 entri ringkas. BM25 menangkap nama dan istilah teknis. TF-IDF karakter membantu variasi ejaan. | Indeks dari JSON lokal, tanpa unduhan model embedding. |
 | Jawaban | Ollama dalam Docker, CPU, Q4_K_M. Qwen memilih hingga dua kutipan dan backend menyusun jawaban dari teks sumbernya. Mode OpenAI-compatible opsional mengirim pertanyaan dan sumber yang relevan ke penyedia eksternal. | Qwen2.5 1.5B, Apache 2.0. [Model dan lisensi](https://ollama.com/library/qwen2.5:1.5b) |
 | Sintesis | Piper 1.9.0 dalam backend Docker, CPU. WAV mono 22,05 kHz. Akronim dan angka dilafalkan dari salinan teks yang dinormalisasi. | Engine GPL-3.0-or-later. Voice `id_ID-news_tts-medium` berlabel bahasa Indonesia. Model card mencatat sumber dataset Malayalam dan hanya merujuk lisensi ke URL dataset. Lisensi bobot voice belum terverifikasi jelas. Bobot voice diunduh saat penggunaan lokal. [Engine](https://github.com/OHF-Voice/piper1-gpl) · [Model card voice](https://huggingface.co/rhasspy/piper-voices/raw/main/id/id_ID/news_tts/medium/MODEL_CARD) |
-| Frontend | React 19, TypeScript, Vite, Nginx lokal. Font Plus Jakarta Sans ikut dalam build. | Di Vercel, frontend bisa diarahkan ke API HTTPS dengan `VITE_API_BASE_URL` saat build. |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS, MediaRecorder, dan pemutar HTMLAudioElement. Font Plus Jakarta Sans ikut dalam build. | Nginx menyajikan frontend sekaligus proxy API di Docker. Di Vercel, frontend bisa diarahkan ke API HTTPS dengan `VITE_API_BASE_URL` saat build. |
 
 ## Sumber dan batas jawaban
 
 [Dataset](backend/data/portfolio_sources.json) berisi judul, URL publik, kontribusi, metode, hasil, dan batas interpretasi. Setiap entri berfungsi sebagai satu potongan sumber untuk retrieval. Contoh rujukan adalah [halaman Kapanin](https://nasta.dev/projects/kapanin), [README Kapanin](https://github.com/nastarynaz/Kapanin), [Drowsiness Detection](https://nasta.dev/projects/drowsiness-detection), dan [Alberta Wildfire](https://nasta.dev/projects/alberta-wildfire). Hasil simulasi Kapanin berlaku pada simulasi. Ringkasan publik Alberta yang digunakan mencantumkan 25.321 insiden dan 15 fitur, serta menjelaskan tujuan analisis PCA.
 
-Backend memberi ambang relevansi absolut dan menyingkirkan hasil yang skornya jauh di bawah hasil teratas. Pertanyaan dan sumber dikirim sebagai JSON terpisah dari pesan sistem. Backend memvalidasi skema dan ID sitasi. Jika tidak ada bukti, aplikasi menjawab bahwa informasi belum tersedia. Provider lokal dapat memilih kutipan yang kurang spesifik untuk pertanyaan. Ejaan proyek dan akronim bisa perlu dikoreksi setelah STT.
+Backend memberi ambang relevansi absolut dan menyingkirkan hasil yang skornya jauh di bawah hasil teratas. Pertanyaan dan sumber dikirim sebagai JSON terpisah dari pesan sistem. Untuk pertanyaan spesifik tentang peran Nasta, Qwen memilih dari bagian kontribusi pribadi. Pertanyaan gabungan tetap mendapat pilihan metode dan hasil. Backend memvalidasi skema serta ID sitasi. Jika bukti kurang, aplikasi menjawab bahwa informasi belum tersedia. Ejaan proyek dan akronim bisa perlu dikoreksi setelah STT.
 
 `POST /api/ask` mengembalikan JSON secara default. Browser meminta `application/x-ndjson` untuk menampilkan tahap penyusunan jawaban saat backend memulai inferensi, lalu menerima hasil tervalidasi. `POST /api/stt` menerima multipart dan `POST /api/tts` mengembalikan WAV. `GET /api/sources` menampilkan daftar sumber.
 
@@ -80,16 +80,16 @@ Apple M2, RAM 8 GB, macOS 26.2. Docker Desktop aarch64 menyediakan 8 vCPU dan 3,
 
 | Pertanyaan | STT | Retrieval | LLM | TTS | WER |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Diskon Kapanin | 2538,81 | 61,78 | 15629,32 | 6456,45 | 0% |
-| Keras dan OpenCV | 6228,95 | 25,90 | 4860,13 | 3612,60 | 0% |
-| Komponen PCA Alberta | 975,56 | 8,61 | 1998,93 | 1139,40 | 55,56% |
-| Verifikasi kurir TIBA Protocol | 804,48 | 7,34 | 2932,15 | 1019,94 | 88,89% |
-| Peran Nasta dalam IT Audit | 732,73 | 23,48 | 3388,05 | 1350,91 | 33,33% |
-| **Median (n = 5 per tahap)** | **975,56** | **23,48** | **3388,05** | **1350,91** | **33,33%** |
+| Diskon Kapanin | 2332,12 | 11,81 | 936,09 | 2348,03 | 0% |
+| Keras dan OpenCV | 1246,19 | 8,05 | 3388,30 | 2193,54 | 0% |
+| Komponen PCA Alberta | 3015,32 | 27,99 | 3235,97 | 1327,56 | 55,56% |
+| Verifikasi kurir TIBA Protocol | 1647,84 | 4,38 | 740,97 | 1000,37 | 88,89% |
+| Peran Nasta dalam IT Audit | 713,26 | 6,96 | 2625,95 | 1296,48 | 33,33% |
+| **Median (n = 5 per tahap)** | **1647,84** | **8,05** | **2625,95** | **1327,56** | **33,33%** |
 
-Kelima jawaban mengutip proyek yang diharapkan dan menghasilkan WAV. Kasus PCA melaporkan bahwa jumlah komponen akhir belum tersedia. Jawaban IT Audit memilih kutipan metode dan profil umum, sehingga peran Project Manager belum dijawab secara langsung. Pertanyaan harga saham memicu abstensi tanpa inferensi LLM. WER menggambarkan lima sampel sintetis ini dan menunjukkan bahwa nama proyek serta istilah teknis perlu diperiksa di editor.
+Kelima jawaban mengutip proyek yang diharapkan dan menghasilkan WAV. Kasus PCA melaporkan bahwa jumlah komponen akhir belum tersedia. Jawaban IT Audit kini menyebut peran Project Manager dan tanggung jawabnya dari sumber. Pertanyaan harga saham memicu abstensi tanpa inferensi LLM. Percobaan hotwords dan beam size yang lebih besar belum memberi perbaikan konsisten pada lima sampel yang sama. Konfigurasi Whisper base dengan beam size 3 tetap dipakai. WER menunjukkan bahwa nama proyek serta istilah teknis perlu diperiksa di editor.
 
-Build Docker berhasil dan pemeriksaan otomatis lulus (8 backend, 2 frontend). Cakupannya meliputi pencarian sumber, jawaban teks, audio kosong, hening, rusak, durasi berlebih, timeout STT yang disimulasikan, sitasi palsu, izin mikrofon ditolak, abstensi, dan kegagalan TTS. Pengujian browser mencakup rekam, koreksi hasil STT, kirim, putar, jeda, dan putar ulang. Setelah izin mikrofon ditolak, browser berhasil mengirim pertanyaan teks dan tetap menampilkan jawaban saat TTS disimulasikan gagal.
+Build Docker berhasil dan pemeriksaan otomatis lulus (9 backend, 2 frontend). Cakupannya meliputi pencarian sumber, jawaban teks, audio kosong, hening, rusak, durasi berlebih, timeout STT yang disimulasikan, sitasi palsu, izin mikrofon ditolak, abstensi, dan kegagalan TTS. Pengujian Chromium mencakup rekam, edit transkrip, kirim, putar, jeda, geser posisi audio, putar ulang, dan membuka sumber melalui keyboard. Setelah izin mikrofon ditolak, browser berhasil mengirim pertanyaan teks. Teks tetap tampil saat TTS disimulasikan gagal, dan tombol coba lagi berhasil mengambil audio. Pada lebar 320, 390, 768, dan 1280 piksel, UI tidak meluber dan tombol Rekam serta Kirim tingginya minimal 44 piksel.
 
 ![Ask Nasta Voice setelah merekam, mengoreksi transkrip, dan mendapat jawaban Kapanin](docs/assets/screenshot-main-qa.png)
 

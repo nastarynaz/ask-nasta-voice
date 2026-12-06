@@ -14,7 +14,7 @@ async function parseErrorMessage(resp: Response, fallback: string): Promise<stri
 }
 
 export async function fetchHealth(): Promise<HealthResponse> {
-  const resp = await fetch(`${API_BASE}/health`)
+  const resp = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(5000), cache: 'no-store' })
   if (!resp.ok || !resp.headers.get('Content-Type')?.includes('application/json')) {
     throw new Error('Backend belum dapat dihubungi.')
   }

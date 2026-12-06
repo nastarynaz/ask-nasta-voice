@@ -1,5 +1,6 @@
 export type PipelineStage =
   | 'idle'
+  | 'requesting_mic'
   | 'recording'
   | 'transcribing'
   | 'transcript_ready'
